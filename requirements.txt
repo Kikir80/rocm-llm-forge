@@ -1,0 +1,19 @@
+# Core dependencies
+torch>=2.1.0
+transformers>=4.37.0
+tokenizers>=0.15.0
+safetensors>=0.4.0
+pyyaml>=6.0
+numpy>=1.24.0
+tqdm>=4.65.0
+
+# API server
+flask>=3.0.0
+
+# Quantization (optional)
+# bitsandbytes>=0.42.0
+
+# Development
+pytest>=7.4.0
+black>=24.0.0
+ruff>=0.2.0

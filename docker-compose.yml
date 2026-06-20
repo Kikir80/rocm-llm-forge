@@ -1,0 +1,36 @@
+services:
+  rocm-llm-forge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rocm/rocm-llm-forge:latest
+    container_name: rocm-llm-forge
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - render
+    volumes:
+      - ./models:/models
+      - ./configs:/app/configs
+    environment:
+      - HSA_OVERRIDE_GFX_VERSION=11.0.0
+      - ROCm_LLAMA_PERF=1
+      - HF_HOME=/models/huggingface
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: amdgpu
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+    command: >
+      python3 -m rocm_llm_forge serve
+        --model meta-llama/Llama-3-8B-Instruct
+        --host 0.0.0.0
+        --port 8000
+        --gpu-ids 0
